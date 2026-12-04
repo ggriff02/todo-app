@@ -20,6 +20,27 @@ from sqlalchemy import (
 APP_DIR = Path(__file__).parent
 
 
+def _load_env_files():
+    """Read settings like DATABASE_URL from .env.local / .env next to the app, if present.
+    These files hold passwords, so they are listed in .gitignore and never go to GitHub.
+    Settings already set elsewhere (e.g. Posit's secret variables) always win."""
+    for name in (".env.local", ".env"):
+        path = APP_DIR / name
+        if not path.exists():
+            continue
+        for line in path.read_text(encoding="utf-8").splitlines():
+            line = line.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            key, value = line.split("=", 1)
+            key = key.strip().removeprefix("export ").strip()
+            value = value.strip().strip('"').strip("'")
+            os.environ.setdefault(key, value)
+
+
+_load_env_files()
+
+
 def _database_url() -> str:
     url = os.environ.get("DATABASE_URL", "").strip()
     if not url:

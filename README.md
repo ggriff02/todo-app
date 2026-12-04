@@ -32,6 +32,17 @@ With no settings, tasks are saved in `data/todo.db` on your laptop.
 | `www/styles.css` | Colors, fonts, spacing. Edit this to change the look. |
 | `www/app.js` | Small browser helpers (Enter to add, your local date) |
 
+## Using your Neon database on your laptop
+
+Your Neon project is **todo-app** in the Neon Console. To make the laptop copy use it
+(so it shows the same tasks as your phone), create a file named `.env.local` in this
+folder with one line:
+
+    DATABASE_URL=<your connection string from Neon's Connect button>
+
+`.env.local` is in `.gitignore`, so the password never goes to GitHub. Without the
+file, the app uses a local test database in `data/` instead.
+
 ## Categories and projects
 
 Open **Categories & projects** at the bottom of the Today page to rename or recolor a
