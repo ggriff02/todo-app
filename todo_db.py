@@ -54,6 +54,10 @@ def _database_url() -> str:
 
 
 engine = create_engine(_database_url(), pool_pre_ping=True, future=True)
+
+# True when no DATABASE_URL was found and tasks go to the local file in data/.
+# Online, that file is erased whenever the server restarts, so the app shows a warning.
+USING_LOCAL_FILE = engine.dialect.name == "sqlite"
 meta = MetaData()
 
 # ------------------------------------------------------------------ to-do tables

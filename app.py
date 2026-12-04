@@ -109,6 +109,12 @@ app_ui = ui.page_fixed(
                        ui.div({"class": "date-block"}, ui.p("Today", class_="eyebrow"),
                               ui.output_ui("today_label")),
                        nav),
+        (ui.div({"class": "storage-warning", "role": "alert"},
+                ui.tags.strong("Not saved to your cloud database. "),
+                "No DATABASE_URL setting was found, so tasks are going into a temporary file. "
+                "Online, that file is erased when the app restarts. Add DATABASE_URL in "
+                "Posit's settings for this app (or .env.local on your laptop), then restart it.")
+         if db.USING_LOCAL_FILE else None),
         ui.tags.section(
             {"id": "page-today", "class": "page"},
             ui.div(
